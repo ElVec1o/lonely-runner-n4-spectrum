@@ -8,7 +8,8 @@ of Jain–Kravitz, *Relative Lonely Runner spectra*
 ([arXiv:2411.12684](https://arxiv.org/abs/2411.12684)).
 
 By Vico Bonfioli. Developed with substantial assistance from Anthropic's Claude.
-Apache-2.0. Everything here is elementary and fully reproducible from the included code.
+Apache-2.0. The arguments are elementary and the finite checks are reproducible from the included code;
+the work is not refereed and only part of it is formalized (see Result B).
 
 Notation: for an integer speed-vector `v`, `D(v) = 1/2 − max_t min_i ‖v_i t‖` where `‖x‖`
 is the distance to the nearest integer; `S₁(n)` is the 1-dimensional D-spectrum,
@@ -33,8 +34,9 @@ to `|entries| ≤ 70`, ~4·10⁸ planes).
 
 `S₁(4) ∩ (1/4, 1/2]` is carried, by Jain–Kravitz Theorem 1.3, by the `1`-dimensional subtori
 of the two tori `U¹, U²`, up to a finite symmetric difference with their progression — "a
-finite calculation we have not attempted" (JK24). That calculation is carried out here and
-**proved in both directions**:
+finite calculation we have not attempted" (JK24). That calculation is carried out here, as a
+pen-and-paper argument plus exact-rational finite checks (not a Lean proof; see
+"What is machine-checked" below):
 
 > **The symmetric difference is exactly `{1/3, 2/7}`.** Equivalently,
 > `D ∈ S₁(4) ∩ (1/4, 1/2]  ⟺  D = 1/4 + 1/k` with `k ≡ 4 (mod 8)`, `k ≥ 20`, `k ≠ 28`;
@@ -54,15 +56,21 @@ finite calculation we have not attempted" (JK24). That calculation is carried ou
   `m`-independent multipliers `(3, −2, 1, −1)`, to the `m`-free covering lemma
   `min(‖n‖, ‖2n‖, ‖3n‖)_q ≤ ⌊q/4⌋`.
 
-Five dependency-free exact-rational verifiers (`exceptional-element/verify_*.py`) check every
-step; a parallel Rust cross-check (`verify_spectrum.rs`) re-confirms the whole characterization
-from scratch to `k = 200000`. The statement and the two hardest lemmas are machine-verified in
-Lean 4 in the companion repository
-[`kravitz-lonely-runner-n3`](https://github.com/ElVec1o/kravitz-lonely-runner-n3)
-(`MasterTheorem.lean`, `U2CoveringLemma.lean`, `U1FamilyBound.lean`).
+Five dependency-free exact-rational verifiers (`exceptional-element/verify_*.py`) check the
+finite steps; a parallel Rust cross-check (`verify_spectrum.rs`) re-confirms the
+characterization from scratch to `k = 200000` (a computation, not a proof for larger `k`).
+The full argument has not been refereed.
 
-`2/7` was the candidate omission first spotted numerically (`spectrum.py`); it is now proved
-exceptional, together with `1/3`.
+**What is machine-checked.** In the companion Lean 4 repository
+[`kravitz-lonely-runner-n3`](https://github.com/ElVec1o/kravitz-lonely-runner-n3), two
+lemmas are proved unconditionally (`U2CoveringLemma.lean`, `U1FamilyBound.lean`), and
+`MasterTheorem.lean` proves only the final index arithmetic, *conditional* on the realization
+and exclusion directions, which enter as explicit hypotheses. The exclusion direction and the
+finite remainders are therefore not Lean-verified. The reduction to `U¹, U²` and the finiteness
+of the symmetric difference are Theorem 1.3 of Jain–Kravitz (arXiv:2411.12684), not ours.
+
+`2/7` was the candidate omission first spotted numerically (`spectrum.py`); it is now argued
+exceptional (elementary proof plus finite checks, see above), together with `1/3`.
 
 ## The two results meet at 3/14
 

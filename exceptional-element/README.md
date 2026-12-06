@@ -47,7 +47,7 @@ difference in Theorem 1.3. By itself the table above is an **observation**, not 
 ruling out a realization at `|A|, |B| > 600` requires the structural description of the
 realizable set, not an enlarged search.
 
-That structural description is now proved, **both directions**: the finite symmetric
+That structural description is now argued in both directions (elementary notes plus exact finite checks; not fully Lean-verified, see the top-level README): the finite symmetric
 difference of Jain–Kravitz Theorem 1.3 is **exactly `{1/3, 2/7}`**. The exclusion direction
 (neither `1/3` nor `2/7` is realized by any `1`-dimensional subtorus of `U¹ ∪ U²`) is split
 across three elementary, independently verified notes:
