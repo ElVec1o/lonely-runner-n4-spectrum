@@ -8,7 +8,7 @@ of Jain–Kravitz, *Relative Lonely Runner spectra*
 ([arXiv:2411.12684](https://arxiv.org/abs/2411.12684)).
 
 By Vico Bonfioli. Developed with substantial assistance from Anthropic's Claude.
-Apache-2.0. The arguments are elementary and the finite checks are reproducible from the included code;
+CC-BY-4.0 (earlier versions: Apache-2.0); see `NOTICE.md`. The arguments are elementary and the finite checks are reproducible from the included code;
 the work is not refereed and only part of it is formalized (see Result B).
 
 Notation: for an integer speed-vector `v`, `D(v) = 1/2 − max_t min_i ‖v_i t‖` where `‖x‖`
@@ -101,3 +101,12 @@ If you refer to this work, please cite it via its Zenodo DOI:
 Developed by Vico Bonfioli with substantial assistance from Anthropic's Claude for
 derivation and computational verification. The arithmetic is elementary and reproducible;
 nothing rests on trusting that assistance.
+
+## Citation and licence
+
+CC-BY-4.0, author Vico Bonfioli. Any reuse of this repository or of part of it, including the Lean code and
+adaptations or ports of it, requires attribution in the form given in [`NOTICE.md`](NOTICE.md):
+
+> Vico Bonfioli, *The n=4 Lonely Runner spectrum near 1/4: delta_2(4)=3/14 and a candidate exceptional element D=2/7*, Zenodo, https://doi.org/10.5281/zenodo.20534834. Source: https://github.com/ElVec1o/lonely-runner-n4-spectrum.
+
+Anyone who uses or reproves a result stated here is asked to cite it in the same form.
